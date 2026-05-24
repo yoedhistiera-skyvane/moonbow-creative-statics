@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Moonbow . Campaign Brief . 60 Headlines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Archivo+Narrow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FEFDEB;
+    --espresso: #33170E;
+    --espresso-soft: rgba(51, 23, 14, 0.65);
+    --espresso-line: rgba(51, 23, 14, 0.15);
+    --periwinkle: #DDDBF1;
+    --periwinkle-deep: #B8B4E0;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--cream);
+    color: var(--espresso);
+    font-family: 'Archivo Narrow', sans-serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 48px 56px 80px;
+  }
+
+  /* Typography */
+  h1, h2, h3, h4 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    letter-spacing: -0.025em;
+    margin: 0;
+    color: var(--espresso);
+  }
+
+  h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.05; letter-spacing: -0.04em; }
+  h2 { font-size: clamp(28px, 4.5vw, 40px); line-height: 1.1; letter-spacing: -0.03em; }
+  h3 { font-size: clamp(20px, 2.5vw, 22px); line-height: 1.3; letter-spacing: -0.02em; }
+
+  p { margin: 0 0 1em; }
+
+  .eyebrow {
+    font-family: 'Archivo Narrow', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--espresso-soft);
+    font-weight: 500;
+  }
+
+  .lede {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(17px, 2vw, 20px);
+    line-height: 1.5;
+    letter-spacing: -0.015em;
+    color: var(--espresso);
+    max-width: 680px;
+  }
+
+  /* Cover */
+  .cover {
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--espresso-line);
+    margin-bottom: 56px;
+  }
+  .cover h1 { margin-top: 20px; max-width: 760px; }
+  .cover .lede { margin-top: 24px; }
+
+  .cover-meta {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 40px;
+  }
+  .cover-meta-item .eyebrow { display: block; margin-bottom: 6px; }
+  .cover-meta-item .value { font-size: 14px; line-height: 1.5; }
+
+  /* Brand bar */
+  .brand-bar {
+    margin: 0 0 56px;
+    padding: 32px 0 40px;
+    border-bottom: 1px solid var(--espresso-line);
+  }
+  .brand-bar h2 { font-size: clamp(24px, 3.5vw, 30px); margin-bottom: 28px; }
+
+  .brand-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 36px 48px;
+  }
+  .brand-block .eyebrow { display: block; margin-bottom: 10px; }
+  .brand-block p { font-size: 14px; line-height: 1.55; margin: 0; }
+
+  .swatches {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+  }
+  .swatch {
+    flex: 1;
+    border: 1px solid var(--espresso-line);
+    border-radius: 4px;
+    padding: 12px;
+    font-size: 12px;
+  }
+  .swatch-color {
+    height: 40px;
+    border-radius: 2px;
+    margin-bottom: 8px;
+    border: 1px solid var(--espresso-line);
+  }
+  .swatch-name { font-weight: 500; margin-bottom: 2px; }
+  .swatch-hex { color: var(--espresso-soft); font-size: 11px; letter-spacing: 0.05em; }
+
+  .type-sample-display {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(22px, 3vw, 28px);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    color: var(--espresso);
+    margin-top: 6px;
+  }
+  .type-sample-body {
+    font-family: 'Archivo Narrow', sans-serif;
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--espresso);
+    margin-top: 6px;
+  }
+
+  /* Voice principles */
+  .voice-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 36px;
+  }
+  .voice-list li {
+    padding-left: 0;
+    border-left: 2px solid var(--periwinkle-deep);
+    padding: 2px 0 2px 14px;
+  }
+  .voice-list .voice-title {
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+    letter-spacing: -0.015em;
+    margin-bottom: 2px;
+    display: block;
+  }
+  .voice-list .voice-detail {
+    font-size: 13px;
+    color: var(--espresso-soft);
+    line-height: 1.45;
+  }
+
+  /* Format note */
+  .format-note {
+    background: var(--periwinkle);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin: 0 0 56px;
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+  }
+  .format-note .label {
+    font-family: 'Archivo Narrow', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--espresso);
+    flex-shrink: 0;
+    padding-top: 4px;
+  }
+  .format-note .body {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(15px, 1.8vw, 17px);
+    line-height: 1.4;
+    letter-spacing: -0.015em;
+    color: var(--espresso);
+  }
+
+  /* Section header */
+  .section {
+    margin-bottom: 72px;
+    scroll-margin-top: 24px;
+  }
+  .section-header {
+    border-top: 1px solid var(--espresso-line);
+    padding-top: 24px;
+    margin-bottom: 32px;
+  }
+  .section-number {
+    font-family: 'Archivo Narrow', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--espresso-soft);
+    margin-bottom: 12px;
+  }
+  .section h2 {
+    margin-bottom: 8px;
+    max-width: 760px;
+  }
+  .section-url {
+    font-family: 'Archivo Narrow', sans-serif;
+    font-size: 13px;
+    color: var(--espresso-soft);
+    letter-spacing: 0.02em;
+  }
+
+  /* Framing block */
+  .framing {
+    background: rgba(221, 219, 241, 0.35);
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin-bottom: 32px;
+  }
+  .framing-row {
+    display: grid;
+    grid-template-columns: 130px 1fr;
+    gap: 20px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(51, 23, 14, 0.08);
+  }
+  .framing-row:first-child { padding-top: 0; }
+  .framing-row:last-child { padding-bottom: 0; border-bottom: none; }
+  .framing-row .key {
+    font-family: 'Archivo Narrow', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--espresso-soft);
+    padding-top: 4px;
+  }
+  .framing-row .value {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--espresso);
+  }
+  .framing-row .value.quotes {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    line-height: 1.6;
+    letter-spacing: -0.01em;
+  }
+  .framing-row .value.quotes .sep {
+    color: var(--periwinkle-deep);
+    margin: 0 8px;
+  }
+
+  /* Headlines list */
+  .headlines-title {
+    font-family: 'Archivo Narrow', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--espresso-soft);
+    margin-bottom: 14px;
+  }
+  .headlines {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: hl;
+  }
+  .headlines li {
+    counter-increment: hl;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--espresso-line);
+    display: grid;
+    grid-template-columns: 40px 1fr 56px;
+    gap: 20px;
+    align-items: baseline;
+  }
+  .headlines li:first-child { padding-top: 4px; }
+  .headlines li:last-child { border-bottom: none; padding-bottom: 4px; }
+  .headlines li::before {
+    content: counter(hl, decimal-leading-zero);
+    font-family: 'Archivo Narrow', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--espresso-soft);
+    font-feature-settings: "tnum";
+  }
+  .headline-text {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(20px, 2.4vw, 24px);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    color: var(--espresso);
+  }
+  .headline-words {
+    font-family: 'Archivo Narrow', sans-serif;
+    font-size: 11px;
+    color: var(--espresso-soft);
+    letter-spacing: 0.05em;
+    text-align: right;
+    font-feature-settings: "tnum";
+  }
+
+  /* Footer */
+  .doc-footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--espresso-line);
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--espresso-soft);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* Index */
+  .index {
+    margin: 0 0 56px;
+  }
+  .index h3 {
+    font-size: clamp(20px, 2.5vw, 24px);
+    margin-bottom: 16px;
+  }
+  .index ol {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    counter-reset: idx;
+  }
+  .index li {
+    counter-increment: idx;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--espresso-line);
+    display: grid;
+    grid-template-columns: 50px 1fr 1.2fr;
+    gap: 20px;
+    align-items: baseline;
+  }
+  .index li::before {
+    content: counter(idx, decimal-leading-zero);
+    font-family: 'Archivo Narrow', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--espresso-soft);
+    font-feature-settings: "tnum";
+  }
+  .index a {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(17px, 2vw, 20px);
+    letter-spacing: -0.02em;
+    color: var(--espresso);
+    text-decoration: none;
+  }
+  .index a:hover { color: var(--periwinkle-deep); }
+  .index .idx-note {
+    font-family: 'Archivo Narrow', sans-serif;
+    font-size: 13px;
+    color: var(--espresso-soft);
+  }
+
+  /* Print */
+  @media print {
+    .page { padding: 32px 40px; max-width: none; }
+    .section { page-break-inside: avoid; }
+    .section-header { page-break-after: avoid; }
+    .framing { page-break-inside: avoid; }
+  }
+
+  /* Tablet */
+  @media (max-width: 900px) {
+    .page { padding: 40px 40px 64px; }
+    .brand-grid { gap: 28px 36px; }
+    .cover-meta { gap: 20px; }
+    .framing { padding: 20px 24px; }
+    .index li { grid-template-columns: 40px 1fr 1.2fr; gap: 16px; }
+  }
+
+  /* Mobile */
+  @media (max-width: 640px) {
+    .page { padding: 32px 20px 56px; }
+    .cover { padding-bottom: 32px; margin-bottom: 32px; }
+    .cover h1 { margin-top: 16px; }
+    .cover .lede { margin-top: 16px; }
+    .brand-bar { margin-bottom: 36px; padding: 20px 0 28px; }
+    .brand-grid { grid-template-columns: 1fr; gap: 28px; }
+    .voice-list { grid-template-columns: 1fr; gap: 12px; }
+    .cover-meta { grid-template-columns: 1fr; gap: 16px; margin-top: 24px; }
+    .format-note { padding: 16px 18px; gap: 14px; margin-bottom: 36px; flex-direction: column; }
+    .format-note .label { padding-top: 0; }
+    .index { margin-bottom: 36px; }
+    .index li { grid-template-columns: 32px 1fr; gap: 4px 14px; padding: 14px 0; }
+    .index .idx-note { grid-column: 2; }
+    .section { margin-bottom: 48px; }
+    .section-header { padding-top: 20px; margin-bottom: 24px; }
+    .framing { padding: 18px 20px; margin-bottom: 24px; }
+    .framing-row { grid-template-columns: 1fr; gap: 4px; padding: 10px 0; }
+    .framing-row .key { padding-top: 0; }
+    .headlines li {
+      grid-template-columns: 28px 1fr;
+      gap: 6px 14px;
+      padding: 12px 0;
+    }
+    .headline-words { grid-column: 2; text-align: left; }
+    .doc-footer { flex-direction: column; gap: 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- COVER -->
+  <section class="cover">
+    <div class="eyebrow">Moonbow Skin . Campaign Brief</div>
+    <h1>Sixty headlines, six angles, one calmer skin.</h1>
+    <p class="lede">A working brief for the creative team. Each section maps to one source page, gives the angle, the reader, the awareness stage, and the brand's own language. Then ten headline starting points sized for static ads.</p>
+
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <span class="eyebrow">Scope</span>
+        <div class="value">6 sections . 10 headlines each . 60 total</div>
+      </div>
+      <div class="cover-meta-item">
+        <span class="eyebrow">Product</span>
+        <div class="value">Complete Calm Trio . Cleanser, serum, moisturizer</div>
+      </div>
+      <div class="cover-meta-item">
+        <span class="eyebrow">Channel</span>
+        <div class="value">Meta . Facebook and Instagram . Feed, story, reel cover</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BRAND BAR -->
+  <section class="brand-bar">
+    <div class="eyebrow" style="margin-bottom: 12px;">Brand system at a glance</div>
+    <h2>What this should look and sound like.</h2>
+
+    <div class="brand-grid">
+
+      <div class="brand-block">
+        <span class="eyebrow">Palette</span>
+        <p>Three colors do almost all the work. Cream ground, espresso type, periwinkle accent. Use sparingly. No greens, no jade, no apothecary cliches.</p>
+        <div class="swatches">
+          <div class="swatch">
+            <div class="swatch-color" style="background: #FEFDEB;"></div>
+            <div class="swatch-name">Cream</div>
+            <div class="swatch-hex">#FEFDEB</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background: #33170E;"></div>
+            <div class="swatch-name">Espresso</div>
+            <div class="swatch-hex">#33170E</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background: #DDDBF1;"></div>
+            <div class="swatch-name">Periwinkle</div>
+            <div class="swatch-hex">#DDDBF1</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="brand-block">
+        <span class="eyebrow">Typography</span>
+        <p>Display in <strong style="font-weight: 500;">Freizeit</strong> at weight 400 with tight negative letter spacing. Never bold, never uppercase. Body in <strong style="font-weight: 500;">Archivo Narrow</strong>. Eyebrow labels are the only place uppercase lives.</p>
+        <div class="type-sample-display">Your skin isn't sensitive. It's reacting.</div>
+        <div class="type-sample-body">Body copy reads quietly, in calm short sentences. The brand has a voice and it does not raise it.</div>
+      </div>
+
+      <div class="brand-block" style="grid-column: 1 / -1;">
+        <span class="eyebrow">Voice principles</span>
+        <ul class="voice-list">
+          <li>
+            <span class="voice-title">Reframe, do not echo</span>
+            <span class="voice-detail">Reject the industry framing. Sensitive becomes reactive. Damaged becomes depleted. Aging becomes hormonal.</span>
+          </li>
+          <li>
+            <span class="voice-title">Twin authority is the moat</span>
+            <span class="voice-detail">One sister is a TCM doctor, the other a PE refugee. Surface that duality often. It is not borrowable.</span>
+          </li>
+          <li>
+            <span class="voice-title">Clinical, not mystical</span>
+            <span class="voice-detail">TCM vocabulary is allowed and encouraged. Energy healing language is not. Qi yes, vibes no.</span>
+          </li>
+          <li>
+            <span class="voice-title">Declarative, never preachy</span>
+            <span class="voice-detail">Short sentences with a turn. The brand is confident enough to stop after seven words.</span>
+          </li>
+          <li>
+            <span class="voice-title">Numbers earn their place</span>
+            <span class="voice-detail">2,700 years, 30 percent collagen, 13,500 customers. Use sparingly and only where the figure is itself the point.</span>
+          </li>
+          <li>
+            <span class="voice-title">Never raise the volume</span>
+            <span class="voice-detail">No exclamation marks, no all caps in body, no urgency theater. The calm is the proof.</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FORMAT NOTE -->
+  <div class="format-note">
+    <div class="label">Format</div>
+    <div class="body">All assets built at 9:16 story dimensions with a 4:5 feed safe zone inside. One file per concept covers feed, story, and reel cover.</div>
+  </div>
+
+  <!-- INDEX -->
+  <section class="index">
+    <h3>Sections.</h3>
+    <ol>
+      <li><a href="#s1">Founder Story</a><span class="idx-note">Trust, origin, twin duality . Cold and retargeting</span></li>
+      <li><a href="#s2">TCM Education</a><span class="idx-note">5,000 year authority, philosophy . Cold</span></li>
+      <li><a href="#s3">Reactive Skin</a><span class="idx-note">Problem-aware, symptom-led . Cold and middle</span></li>
+      <li><a href="#s4">TCM Barrier</a><span class="idx-note">Solution-aware, mechanism-led . Middle</span></li>
+      <li><a href="#s5">Perimenopause Skin</a><span class="idx-note">Life-stage, identity-driven . Cold and middle</span></li>
+      <li><a href="#s6">Hormonal Skin Shifts</a><span class="idx-note">Science and biology . Middle</span></li>
+    </ol>
+  </section>
+
+
+  <!-- SECTION 1 -->
+  <section class="section" id="s1">
+    <div class="section-header">
+      <div class="section-number">Section 01 of 06</div>
+      <h2>Founder Story.</h2>
+      <div class="section-url">get.moonbowskin.com/articles/founder-story</div>
+    </div>
+
+    <div class="framing">
+      <div class="framing-row">
+        <div class="key">Angle</div>
+        <div class="value">Twin sisters from Hong Kong, one a TCM doctor, one a private equity refugee, both with stubborn cystic acne. They built the routine they could not find. Sells trust and origin, not product features.</div>
+      </div>
+      <div class="framing-row">
+        <div class="key">Reader</div>
+        <div class="value">Skincare buyer who is skeptical of celebrity brands and big beauty. Reads ingredient lists. Trusts founders with skin in the game, especially women, immigrants, doctors. Has been burned by hyped products and is looking for a story she can believe.</div>
+      </div>
+      <div class="framing-row">
+        <div class="key">Awareness</div>
+        <div class="value">Cold to warm. Founder content works hardest at top of funnel where trust does not yet exist, and as retargeting where it closes the loop on someone who has been considering.</div>
+      </div>
+      <div class="framing-row">
+        <div class="key">Source language</div>
+        <div class="value quotes">"We didn't start a skincare brand. We built the one we couldn't find."<span class="sep">.</span>"Same face. Same stubborn breakouts."<span class="sep">.</span>"The kind of stress that lives in your jaw."<span class="sep">.</span>"Cystic acne that no dermatologist could explain."<span class="sep">.</span>"Heather noticed."<span class="sep">.</span>Identical twins, Hong Kong, chrysanthemum soup, Emperor's College, private equity, fourteen hour days.</div>
+      </div>
+    </div>
+
+    <div class="headlines-title">10 headlines . 6 to 13 words</div>
+    <ol class="headlines">
+      <li><span class="headline-text">We built the skincare brand we couldn't find.</span><span class="headline-words">8 w</span></li>
+      <li><span class="headline-text">Same face. Same broken skin. Two ways out.</span><span class="headline-words">8 w</span></li>
+      <li><span class="headline-text">One twin treats patients. The other was one.</span><span class="headline-words">8 w</span></li>
+      <li><span class="headline-text">A TCM doctor walks into her sister's bathroom.</span><span class="headline-words">8 w</span></li>
+      <li><span class="headline-text">Our mom was right about the chrysanthemum soup.</span><span class="headline-words">8 w</span></li>
+      <li><span class="headline-text">Her dermatologist gave up. Her sister did not.</span><span class="headline-words">8 w</span></li>
+      <li><span class="headline-text">Wall Street broke her skin. Her twin fixed it.</span><span class="headline-words">9 w</span></li>
+      <li><span class="headline-text">Built by twins. Tested on the harder one.</span><span class="headline-words">8 w</span></li>
+      <li><span class="headline-text">Two sisters. One doctorate. Three products.</span><span class="headline-words">6 w</span></li>
+      <li><span class="headline-text">She fixed her own skin first. Then ours.</span><span class="headline-words">8 w</span></li>
+    </ol>
+  </section>
+
+
+  <!-- SECTION 2 -->
+  <section class="section" id="s2">
+    <div class="section-header">
+      <div class="section-number">Section 02 of 06</div>
+      <h2>TCM Education.</h2>
+      <div class="section-url">get.moonbowskin.com/articles/tcm-education</div>
+    </div>
+
+    <div class="framing">
+      <div class="framing-row">
+        <div class="key">Angle</div>
+        <div class="value">Chinese Medicine has treated skin for five thousand years. The point is not novelty. The point is why modern skincare took so long to catch up. Sells category authority and a different premise. Skin is a mirror of internal systems, not a surface to manage.</div>
+      </div>
+      <div class="framing-row">
+        <div class="key">Reader</div>
+        <div class="value">Reader who is fatigued by Western actives and the ten step routine. Curious about adaptogens, herbalism, functional medicine. Wants a framework that explains why nothing has worked, not another product. Often the same person who has tried elimination diets and supplements.</div>
+      </div>
+      <div class="framing-row">
+        <div class="key">Awareness</div>
+        <div class="value">Cold. This is the angle for someone who has not yet considered TCM as a skin category. The headline's job is to plant a question, not close a sale.</div>
+      </div>
+      <div class="framing-row">
+        <div class="key">Source language</div>
+        <div class="value quotes">"Why has Chinese Medicine treated skin for 5,000 years?"<span class="sep">.</span>"Before retinol. Before hyaluronic acid. Before the ten step routine."<span class="sep">.</span>"Skin is a mirror."<span class="sep">.</span>"Adapt, don't suppress."<span class="sep">.</span>"Root cause, not symptoms."<span class="sep">.</span>The Yellow Emperor's Classic, 2,700 BC, chrysanthemum, ginseng, pearl powder, schisandra berry, adaptogenic theory.</div>
+      </div>
+    </div>
+
+    <div class="headlines-title">10 headlines . 6 to 13 words</div>
+    <ol class="headlines">
+      <li><span class="headline-text">Skincare existed 5,000 years before retinol did.</span><span class="headline-words">7 w</span></li>
+      <li><span class="headline-text">Your skin is a mirror. Not a surface.</span><span class="headline-words">8 w</span></li>
+      <li><span class="headline-text">Adapt your skin. Stop suppressing it.</span><span class="headline-words">6 w</span></li>
+      <li><span class="headline-text">The ten step routine is two centuries old.</span><span class="headline-words">8 w</span></li>
+      <li><span class="headline-text">Chrysanthemum was treating redness in 200 BC.</span><span class="headline-words">7 w</span></li>
+      <li><span class="headline-text">Treating the symptom is not the same as healing.</span><span class="headline-words">9 w</span></li>
+      <li><span class="headline-text">Pearl powder. Centella. Tremella. Nothing new here.</span><span class="headline-words">7 w</span></li>
+      <li><span class="headline-text">2,700 years of skin science. Three products.</span><span class="headline-words">7 w</span></li>
+      <li><span class="headline-text">The imperial physicians figured this out first.</span><span class="headline-words">7 w</span></li>
+      <li><span class="headline-text">Modern skincare finally caught up to Chinese Medicine.</span><span class="headline-words">8 w</span></li>
+    </ol>
+  </section>
+
+
+  <!-- SECTION 3 -->
+  <section class="section" id="s3">
+    <div class="section-header">
+      <div class="section-number">Section 03 of 06</div>
+      <h2>Reactive Skin.</h2>
+      <div class="section-url">get.moonbowskin.com/reasons/reactive-skin</div>
+    </div>
+
+    <div class="framing">
+      <div class="framing-row">
+        <div class="key">Angle</div>
+        <div class="value">Problem-aware and symptom-led. The reader feels the redness, the stinging, the unpredictability. She does not yet know that her routine is the cause. This is the angle that names the pain she is already living with.</div>
+      </div>
+      <div class="framing-row">
+        <div class="key">Reader</div>
+        <div class="value">Woman 28 to 42 who calls herself sensitive. Has tried retinol, AHA, BHA, vitamin C, often stacked. Bathroom shelf is crowded. Skin is worse than it was three years ago. Has googled "skin barrier" recently.</div>
+      </div>
+      <div class="framing-row">
+        <div class="key">Awareness</div>
+        <div class="value">Cold to middle. Strongest at cold for the reframe. Strongest at middle once the reader has the vocabulary and is comparing solutions.</div>
+      </div>
+      <div class="framing-row">
+        <div class="key">Source language</div>
+        <div class="value quotes">"Your skin isn't sensitive. It's reacting."<span class="sep">.</span>"Calms reactive skin."<span class="sep">.</span>"Reduces redness."<span class="sep">.</span>"Strengthens skin barrier."<span class="sep">.</span>"Without stripping your skin barrier."<span class="sep">.</span>"No harsh chemicals."<span class="sep">.</span>Green tea, wild chrysanthemum, centella asiatica, tremella mushroom, niacinamide, hyaluronic acid.</div>
+      </div>
+    </div>
+
+    <div class="headlines-title">10 headlines . 6 to 13 words</div>
+    <ol class="headlines">
+      <li><span class="headline-text">Your skin isn't sensitive. It's reacting.</span><span class="headline-words">6 w</span></li>
+      <li><span class="headline-text">Stop calming what your routine keeps setting off.</span><span class="headline-words">8 w</span></li>
+      <li><span class="headline-text">The serum was the problem the whole time.</span><span class="headline-words">8 w</span></li>
+      <li><span class="headline-text">Redness is a signal, not a personality trait.</span><span class="headline-words">8 w</span></li>
+      <li><span class="headline-text">Five actives. Six steps. One angry face.</span><span class="headline-words">7 w</span></li>
+      <li><span class="headline-text">You don't need stronger. You need fewer.</span><span class="headline-words">7 w</span></li>
+      <li><span class="headline-text">Sensitive skin is a diagnosis. Reactive skin is a cycle.</span><span class="headline-words">10 w</span></li>
+      <li><span class="headline-text">The cleanser shouldn't sting either.</span><span class="headline-words">5 w</span></li>
+      <li><span class="headline-text">Cool the heat without stripping the skin.</span><span class="headline-words">7 w</span></li>
+      <li><span class="headline-text">Three products. Nothing on this shelf is fighting your face.</span><span class="headline-words">10 w</span></li>
+    </ol>
+  </section>
+
+
+  <!-- SECTION 4 -->
+  <section class="section" id="s4">
+    <div class="section-header">
+      <div class="section-number">Section 04 of 06</div>
+      <h2>TCM Barrier.</h2>
+      <div class="section-url">get.moonbowskin.com/reasons/tcm-barrier</div>
+    </div>
+
+    <div class="framing">
+      <div class="framing-row">
+        <div class="key">Angle</div>
+        <div class="value">Solution-aware and mechanism-led. The reader already knows her barrier is the issue. She has tried barrier creams. They worked for a week. This angle reframes the problem from damage to depletion, and explains why TCM rebuilds rather than patches.</div>
+      </div>
+      <div class="framing-row">
+        <div class="key">Reader</div>
+        <div class="value">Woman who has read enough skin content to know the word ceramide. Has tried a barrier cream, possibly Cicaplast or a K-beauty brand. Got temporary relief, then the cycle restarted. Wants to understand why, not just what to buy next.</div>
+      </div>
+      <div class="framing-row">
+        <div class="key">Awareness</div>
+        <div class="value">Middle. This is the angle for someone comparing solutions, not discovering the problem. Lean on mechanism.</div>
+      </div>
+      <div class="framing-row">
+        <div class="key">Source language</div>
+        <div class="value quotes">"Your barrier isn't damaged. It's depleted."<span class="sep">.</span>"Your skin's protective Qi has been exhausted."<span class="sep">.</span>"Restore the energy that builds and maintains it."<span class="sep">.</span>"Barrier creams alone never fully resolve the cycle of sensitivity."<span class="sep">.</span>"82% of women using 5+ active products have measurably compromised barriers."<span class="sep">.</span>12 botanicals, adaptogenic theory, root cause, resilience.</div>
+      </div>
+    </div>
+
+    <div class="headlines-title">10 headlines . 6 to 13 words</div>
+    <ol class="headlines">
+      <li><span class="headline-text">Your barrier isn't damaged. It's depleted.</span><span class="headline-words">6 w</span></li>
+      <li><span class="headline-text">Patching the barrier won't end the cycle.</span><span class="headline-words">7 w</span></li>
+      <li><span class="headline-text">Stop repairing. Start rebuilding.</span><span class="headline-words">4 w</span></li>
+      <li><span class="headline-text">A barrier cream is not a barrier strategy.</span><span class="headline-words">8 w</span></li>
+      <li><span class="headline-text">Five actives in. Barrier out.</span><span class="headline-words">5 w</span></li>
+      <li><span class="headline-text">Ceramides patch. Botanicals rebuild.</span><span class="headline-words">4 w</span></li>
+      <li><span class="headline-text">Adaptogens calm what actives keep waking up.</span><span class="headline-words">7 w</span></li>
+      <li><span class="headline-text">Your skin doesn't need rescue. It needs resilience.</span><span class="headline-words">8 w</span></li>
+      <li><span class="headline-text">Twelve botanicals. One barrier. Zero strip.</span><span class="headline-words">6 w</span></li>
+      <li><span class="headline-text">If it worked, you wouldn't be reapplying it.</span><span class="headline-words">8 w</span></li>
+    </ol>
+  </section>
+
+
+  <!-- SECTION 5 -->
+  <section class="section" id="s5">
+    <div class="section-header">
+      <div class="section-number">Section 05 of 06</div>
+      <h2>Perimenopause Skin.</h2>
+      <div class="section-url">get.moonbowskin.com/articles/perimenopause-skin</div>
+    </div>
+
+    <div class="framing">
+      <div class="framing-row">
+        <div class="key">Angle</div>
+        <div class="value">Life-stage and identity-driven. The reader is in her forties or late thirties. Her skin changed and no one told her it was coming. This angle names perimenopause directly. The relief of being seen is the conversion event.</div>
+      </div>
+      <div class="framing-row">
+        <div class="key">Reader</div>
+        <div class="value">Woman 38 to 52 whose reliable products suddenly sting. Skin oily one week, dry the next. Fine lines that appeared overnight. Has googled "perimenopause skin" and gotten generic hormone replacement content. She wants a product, not a prescription.</div>
+      </div>
+      <div class="framing-row">
+        <div class="key">Awareness</div>
+        <div class="value">Cold to middle. The naming alone is the hook. The reader has been told this is aging. Telling her it is hormonal is the differentiator.</div>
+      </div>
+      <div class="framing-row">
+        <div class="key">Source language</div>
+        <div class="value quotes">"Your skin isn't aging. It's losing its hormonal support system."<span class="sep">.</span>"Products that worked perfectly for years suddenly sting."<span class="sep">.</span>"Far more specific and far more addressable than you've been told."<span class="sep">.</span>"30% collagen lost in the first 5 years."<span class="sep">.</span>"4 to 8 years before menopause."<span class="sep">.</span>"89% reported calmer, more hydrated skin within 14 days."<span class="sep">.</span>The invisible shift, the glow that fades.</div>
+      </div>
+    </div>
+
+    <div class="headlines-title">10 headlines . 6 to 13 words</div>
+    <ol class="headlines">
+      <li><span class="headline-text">Your skin isn't aging. It's losing hormonal support.</span><span class="headline-words">8 w</span></li>
+      <li><span class="headline-text">The product that worked for years suddenly stings.</span><span class="headline-words">8 w</span></li>
+      <li><span class="headline-text">This is not aging. This is perimenopause.</span><span class="headline-words">7 w</span></li>
+      <li><span class="headline-text">Your skin changed overnight. Nobody warned you.</span><span class="headline-words">7 w</span></li>
+      <li><span class="headline-text">The first sign of perimenopause is on your face.</span><span class="headline-words">9 w</span></li>
+      <li><span class="headline-text">Dry on Tuesday. Oily by Friday. Not random.</span><span class="headline-words">8 w</span></li>
+      <li><span class="headline-text">Vitamin C is not going to fix this.</span><span class="headline-words">8 w</span></li>
+      <li><span class="headline-text">Designed for the skin you didn't see coming.</span><span class="headline-words">8 w</span></li>
+      <li><span class="headline-text">Made by a TCM doctor in her forties.</span><span class="headline-words">8 w</span></li>
+      <li><span class="headline-text">Calmer, more hydrated skin in fourteen days.</span><span class="headline-words">7 w</span></li>
+    </ol>
+  </section>
+
+
+  <!-- SECTION 6 -->
+  <section class="section" id="s6">
+    <div class="section-header">
+      <div class="section-number">Section 06 of 06</div>
+      <h2>Hormonal Skin Shifts.</h2>
+      <div class="section-url">get.moonbowskin.com/reasons/hormonal-skin-shifts</div>
+    </div>
+
+    <div class="framing">
+      <div class="framing-row">
+        <div class="key">Angle</div>
+        <div class="value">Science and biology led. Same audience as Section 05, but the entry point is the mechanism, not the identity. Estrogen receptors live in fibroblasts, keratinocytes, sebaceous glands, melanocytes. When estrogen fluctuates, every system goes off at once. This angle sells the diagnosis.</div>
+      </div>
+      <div class="framing-row">
+        <div class="key">Reader</div>
+        <div class="value">Same reader as Section 05, more analytical mode. She wants to understand what is happening in her skin cells before she trusts a product. Often the more skeptical of the two reader profiles. Responds to numbers and biology, not testimonials.</div>
+      </div>
+      <div class="framing-row">
+        <div class="key">Awareness</div>
+        <div class="value">Middle. The reader knows something is happening. She wants the mechanism. This is the angle that earns the conversion by being smarter than the other ads in her feed.</div>
+      </div>
+      <div class="framing-row">
+        <div class="key">Source language</div>
+        <div class="value quotes">"Estrogen receptors exist in virtually every skin cell."<span class="sep">.</span>"Fibroblasts, keratinocytes, sebaceous glands, melanocytes."<span class="sep">.</span>"Every system is affected simultaneously."<span class="sep">.</span>"This isn't gradual decline. It's a cascade."<span class="sep">.</span>"30% collagen lost in 5 years."<span class="sep">.</span>"1% skin thickness lost per year."<span class="sep">.</span>"2,700 year old Yin-nourishment framework."<span class="sep">.</span>Adaptogenic, root cause, not retinol.</div>
+      </div>
+    </div>
+
+    <div class="headlines-title">10 headlines . 6 to 13 words</div>
+    <ol class="headlines">
+      <li><span class="headline-text">Thirty percent of your collagen leaves in five years.</span><span class="headline-words">9 w</span></li>
+      <li><span class="headline-text">Estrogen receptors live in every skin cell you have.</span><span class="headline-words">9 w</span></li>
+      <li><span class="headline-text">When estrogen drops, every skin system drops with it.</span><span class="headline-words">9 w</span></li>
+      <li><span class="headline-text">This isn't gradual. It's a cascade.</span><span class="headline-words">6 w</span></li>
+      <li><span class="headline-text">More retinol is not the answer to less estrogen.</span><span class="headline-words">9 w</span></li>
+      <li><span class="headline-text">One percent skin thickness, gone every year.</span><span class="headline-words">7 w</span></li>
+      <li><span class="headline-text">Hormonal skin needs a hormonal framework.</span><span class="headline-words">6 w</span></li>
+      <li><span class="headline-text">Western dermatology treats one system at a time. Yours has eight.</span><span class="headline-words">11 w</span></li>
+      <li><span class="headline-text">Yin nourishment is 2,700 years older than your serum.</span><span class="headline-words">9 w</span></li>
+      <li><span class="headline-text">Adapt the skin. Don't push it harder.</span><span class="headline-words">7 w</span></li>
+    </ol>
+  </section>
+
+
+  <!-- FOOTER -->
+  <div class="doc-footer">
+    <div>Moonbow . Campaign Brief</div>
+    <div>60 headlines . 6 angles . v1</div>
+  </div>
+
+</div>
+</body>
+</html>
